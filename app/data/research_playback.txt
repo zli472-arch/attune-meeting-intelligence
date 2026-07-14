@@ -1,0 +1,10 @@
+[00:00] Jules Kim: This playback covers eight interviews with operations managers who evaluated the new approvals workflow.
+[00:25] Rowan Blake: Six participants understood the approval chain immediately. The two who struggled both expected to assign a backup approver from the same screen.
+[00:57] Jules Kim: The strongest theme was confidence. People liked seeing why a request was waiting, not just who had it.
+[01:23] Marta Silva: That supports keeping the timeline visible by default. We had considered collapsing it to save space.
+[01:45] Rowan Blake: Agreed. The decision is to keep the timeline expanded and add backup assignment beside the primary approver.
+[02:11] Marta Silva: I will update the interaction design by Monday and include the empty and error states.
+[02:38] Jules Kim: One risk is notification fatigue. Three participants said they would mute the product if every approval step generated an email.
+[03:04] Rowan Blake: I will test a daily digest concept in the next research round and share the script by Wednesday.
+[03:31] Marta Silva: Engineering also needs the backup-assignment rules before estimation. Jules, can you document the edge cases?
+[03:43] Jules Kim: Yes, I will post the rules and anonymized interview clips by Friday.

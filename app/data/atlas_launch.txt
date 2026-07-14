@@ -1,0 +1,22 @@
+[00:00] Maya Chen: Thanks, everyone. The goal today is to leave with a launch date, resolve the export reliability concern, and make sure every open item has an owner.
+[00:28] Theo Martin: The application is feature complete. Load tests held at 1,200 concurrent workspaces with p95 response time at 310 milliseconds, which is below our 400 millisecond target.
+[01:04] Priya Nair: That is encouraging. The remaining issue is CSV export. Two of the fifty stress runs failed when files passed 200,000 rows. It is not data loss, but the job times out and needs a retry.
+[01:42] Theo Martin: I can add resumable exports and increase the worker timeout. I will have the patch in staging by Wednesday at noon.
+[02:13] Elena Rossi: Support has the launch macros ready. We still need a short troubleshooting article for long-running exports because that will be the first thing customers ask about.
+[02:46] Maya Chen: Priya, can QA rerun the export suite after Theo's patch lands?
+[02:55] Priya Nair: Yes. I will run the full fifty-case suite Wednesday afternoon and post the results by 5 PM. If all cases pass, QA is comfortable signing off.
+[03:30] Noah Williams: On rollout, I recommend we avoid a full release on Friday. We can enable Atlas for ten design partners Thursday, watch it for twenty-four hours, and move to general availability Monday.
+[04:01] Maya Chen: Agreed. The decision is a staged launch: ten design partners on Thursday, July 16, then general availability on Monday, July 20, provided the export suite passes.
+[04:35] Elena Rossi: I will send the design-partner email by Thursday at 9 AM and include the known limitation that exports above 200,000 rows may take several minutes.
+[05:08] Noah Williams: Analytics dashboards are already live. I will add a specific alert for export retry rate above two percent before the partner rollout.
+[05:41] Maya Chen: What would make us stop the rollout?
+[05:50] Priya Nair: Any data-integrity failure is an immediate stop. For timeouts, I suggest we pause if more than two percent of partner exports need a retry.
+[06:16] Theo Martin: That threshold works for engineering. One concern: the new worker setting increases memory per export job. Capacity is fine for ten partners, but I want to review it before general availability.
+[06:47] Maya Chen: Let's make that explicit. Noah owns monitoring the retry alert. Theo will review worker memory on Friday morning. Priya owns the final go or no-go recommendation by Friday at 2 PM.
+[07:19] Elena Rossi: I can finish the troubleshooting article by Wednesday end of day. Maya, can you review the customer wording Thursday morning?
+[07:30] Maya Chen: Yes, send it to me and I will turn comments around by 10 AM Thursday.
+[07:52] Noah Williams: There is also a dependency on the billing flag. Finance confirmed it is configured, but I want one production smoke test before we invite partners.
+[08:13] Theo Martin: I will pair with Noah on that smoke test at 8:30 Thursday morning.
+[08:35] Maya Chen: Recap: staged rollout is approved. Export reliability is the only release gate. We have owners for the patch, QA rerun, alerts, documentation, billing smoke test, and Friday capacity review.
+[09:02] Priya Nair: No other blockers from QA.
+[09:09] Maya Chen: Great. I will post the written launch checklist today and schedule the Friday go or no-go review. Thanks, all.

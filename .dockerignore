@@ -1,0 +1,10 @@
+.git
+.venv
+.data
+.pytest_cache
+.ruff_cache
+__pycache__
+screenshots
+docs
+tests
+*.md

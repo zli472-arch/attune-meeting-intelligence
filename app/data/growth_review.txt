@@ -1,0 +1,9 @@
+[00:00] Sam Rivera: Today we need to understand the June conversion dip and agree on the Q3 experiment order.
+[00:24] Aisha Bell: Trial starts grew twelve percent, but activation fell from forty-eight to forty-two percent. The decline is concentrated in mobile traffic.
+[00:52] Louis Park: Session recordings show users missing the workspace template selector on smaller screens. It moves below the fold.
+[01:20] Aisha Bell: I will break down activation by device and acquisition channel by Tuesday.
+[01:49] Sam Rivera: Let's prioritize the mobile onboarding fix before the pricing-page test. That is the decision for the first Q3 experiment.
+[02:15] Louis Park: I can have the responsive prototype ready by Friday and schedule five usability sessions next week.
+[02:49] Sam Rivera: The risk is mistaking a layout problem for a traffic-quality problem, so we should wait for Aisha's channel analysis before setting the success target.
+[03:21] Aisha Bell: Agreed. I will share the analysis in the growth channel and recommend a target on Wednesday.
+[03:47] Sam Rivera: Good. Mobile onboarding first, then pricing. We will review early usability evidence next Thursday.

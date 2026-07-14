@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17352c" />
+    <meta name="description" content="Attune turns meeting transcripts into clear, cited answers." />
+    <title>Attune · Meeting intelligence</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317352c'/%3E%3Cpath d='M8 18v-4m5 8V10m5 9v-6m5 4v-2' stroke='%23d7f36b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4L12 3Z" /><path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3-8-3-8Z" /><path d="M7 12h14" /></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" /><path d="M5 15v4h14v-4" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19" /><path d="M15 5.3a3 3 0 0 1 0 5.4M17 13a4 4 0 0 1 3.5 4v2" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z" /><path d="M14 3v5h5M9 13h6M9 17h5" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 3h6l1 4H8l1-4Zm-2 4 1 14h8l1-14M10 11v6M14 11v6" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24"><path d="M7 10h4v4H7c0 3-1.5 5-4 6 1.5-2 2-4 2-7V8h6M16 10h4v4h-4c0 3-1.5 5-4 6 1.5-2 2-4 2-7V8h6" /></symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+          <a class="brand" href="/" aria-label="Attune home">
+            <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+            <span>attune</span>
+          </a>
+          <button class="icon-button sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+            <svg><use href="#i-close"></use></svg>
+          </button>
+        </div>
+
+        <button class="new-meeting" id="open-upload">
+          <span><svg><use href="#i-plus"></use></svg></span>
+          Add transcript
+          <kbd>⌘ U</kbd>
+        </button>
+
+        <div class="sidebar-heading">
+          <span>Meetings</span>
+          <button class="tiny-icon" id="focus-search" aria-label="Search meetings">
+            <svg><use href="#i-search"></use></svg>
+          </button>
+        </div>
+        <label class="meeting-search" id="meeting-search-wrap">
+          <svg><use href="#i-search"></use></svg>
+          <input id="meeting-search" type="search" placeholder="Find a meeting…" autocomplete="off" />
+        </label>
+        <nav class="meeting-list" id="meeting-list" aria-label="Meetings">
+          <div class="meeting-skeleton"></div>
+          <div class="meeting-skeleton short"></div>
+          <div class="meeting-skeleton"></div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="mode-card">
+            <span class="mode-orb"><svg><use href="#i-spark"></use></svg></span>
+            <div>
+              <strong id="mode-name">Grounded mode</strong>
+              <span id="mode-detail">Checking capabilities…</span>
+            </div>
+            <span class="live-dot" title="System ready"></span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-avatar">AC</span>
+            <div><strong>Alex Carter</strong><span>Personal workspace</span></div>
+            <button class="tiny-icon" aria-label="Profile menu"><svg><use href="#i-more"></use></svg></button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open sidebar">
+            <svg><use href="#i-menu"></use></svg>
+          </button>
+          <div class="breadcrumb"><span>Meetings</span><svg><use href="#i-chevron"></use></svg><strong id="crumb-title">Loading…</strong></div>
+          <div class="topbar-actions">
+            <span class="indexed-pill"><i></i> Indexed</span>
+            <button class="icon-button" id="delete-meeting" aria-label="Delete meeting"><svg><use href="#i-trash"></use></svg></button>
+            <button class="icon-button" aria-label="More options"><svg><use href="#i-more"></use></svg></button>
+          </div>
+        </header>
+
+        <section class="meeting-hero" id="meeting-hero">
+          <div class="meeting-hero-main">
+            <div class="eyebrow" id="meeting-date">MEETING · TODAY</div>
+            <h1 id="meeting-title">Loading your meetings</h1>
+            <div class="meeting-meta">
+              <span><svg><use href="#i-clock"></use></svg><b id="meeting-duration">—</b></span>
+              <span><svg><use href="#i-users"></use></svg><b id="meeting-speaker-count">—</b></span>
+              <span><svg><use href="#i-file"></use></svg><b id="meeting-word-count">—</b></span>
+            </div>
+          </div>
+          <div class="people-block">
+            <span class="people-label">IN THE ROOM</span>
+            <div class="avatar-stack" id="avatar-stack"></div>
+          </div>
+        </section>
+
+        <nav class="tabs" aria-label="Meeting views">
+          <button class="tab active" data-tab="ask">Ask Attune</button>
+          <button class="tab" data-tab="highlights">Highlights <span id="highlight-count">0</span></button>
+          <button class="tab" data-tab="transcript">Transcript</button>
+        </nav>
+
+        <section class="view active" id="view-ask">
+          <div class="ask-layout">
+            <section class="chat-panel">
+              <div class="chat-scroll" id="chat-scroll">
+                <div class="chat-empty" id="chat-empty">
+                  <div class="attune-glyph"><span></span><span></span><span></span><span></span><span></span></div>
+                  <h2>Ask the room, not your notes.</h2>
+                  <p>Get a direct answer grounded in the moments that matter. Every claim links back to the transcript.</p>
+                  <div class="suggestion-grid" id="suggestion-grid">
+                    <button data-question="What decisions did we make?">
+                      <span class="suggestion-icon green"><svg><use href="#i-check"></use></svg></span>
+                      <span><strong>Decisions made</strong><small>What did the group agree on?</small></span>
+                      <svg class="suggestion-arrow"><use href="#i-arrow"></use></svg>
+                    </button>
+                    <button data-question="What are the action items and owners?">
+                      <span class="suggestion-icon amber"><svg><use href="#i-arrow"></use></svg></span>
+                      <span><strong>Actions & owners</strong><small>Who committed to what?</small></span>
+                      <svg class="suggestion-arrow"><use href="#i-arrow"></use></svg>
+                    </button>
+                    <button data-question="What risks or blockers were raised?">
+                      <span class="suggestion-icon coral">!</span>
+                      <span><strong>Risks to watch</strong><small>What could get in the way?</small></span>
+                      <svg class="suggestion-arrow"><use href="#i-arrow"></use></svg>
+                    </button>
+                    <button data-question="Give me a concise summary of this meeting.">
+                      <span class="suggestion-icon blue"><svg><use href="#i-spark"></use></svg></span>
+                      <span><strong>Quick brief</strong><small>The meeting in under a minute</small></span>
+                      <svg class="suggestion-arrow"><use href="#i-arrow"></use></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="message-list" id="message-list"></div>
+              </div>
+              <div class="composer-wrap">
+                <form class="composer" id="chat-form">
+                  <textarea id="chat-input" rows="1" maxlength="800" placeholder="Ask about this meeting…" aria-label="Ask about this meeting"></textarea>
+                  <div class="composer-bottom">
+                    <div class="grounding-note"><svg><use href="#i-spark"></use></svg><span>Answers use this transcript only</span></div>
+                    <div class="composer-hint"><span><kbd>↵</kbd> send</span><button type="submit" id="send-button" aria-label="Send question"><svg><use href="#i-send"></use></svg></button></div>
+                  </div>
+                </form>
+                <p class="accuracy-note">Attune can miss nuance. Open a citation to verify the original words.</p>
+              </div>
+            </section>
+
+            <aside class="insight-rail" id="insight-rail">
+              <div class="rail-heading">
+                <div><span class="rail-kicker">MEETING PULSE</span><h3>At a glance</h3></div>
+                <span class="generated-label"><svg><use href="#i-spark"></use></svg> Extracted</span>
+              </div>
+              <div class="summary-card skeleton-block" id="summary-card"></div>
+              <div class="stat-grid">
+                <button class="stat-card" data-open-tab="highlights" data-section="decisions"><strong id="decision-count">—</strong><span>Decisions</span><i class="stat-dot green"></i></button>
+                <button class="stat-card" data-open-tab="highlights" data-section="actions"><strong id="action-count">—</strong><span>Actions</span><i class="stat-dot amber"></i></button>
+                <button class="stat-card" data-open-tab="highlights" data-section="risks"><strong id="risk-count">—</strong><span>Risks</span><i class="stat-dot coral"></i></button>
+              </div>
+              <div class="rail-section">
+                <div class="rail-section-title"><span>Key topics</span></div>
+                <div class="topic-list" id="topic-list"><span>Loading</span></div>
+              </div>
+              <div class="rail-section source-section hidden" id="source-section">
+                <div class="rail-section-title"><span>Answer evidence</span><small id="source-confidence"></small></div>
+                <div class="source-list" id="source-list"></div>
+              </div>
+              <div class="trust-note"><svg><use href="#i-quote"></use></svg><span><strong>Traceable by design.</strong> Select any citation to inspect the exact transcript moment.</span></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-highlights">
+          <div class="highlights-view">
+            <div class="brief-card">
+              <div class="brief-mark"><svg><use href="#i-spark"></use></svg></div>
+              <div><span>MEETING BRIEF</span><h2>The signal, separated from the noise.</h2><p id="full-summary"></p></div>
+            </div>
+            <div class="highlight-columns">
+              <section class="highlight-section" id="decisions-section"><div class="highlight-heading"><span class="highlight-symbol green"><svg><use href="#i-check"></use></svg></span><div><span>OUTCOMES</span><h3>Decisions</h3></div><b id="decisions-badge">0</b></div><div class="highlight-list" id="decisions-list"></div></section>
+              <section class="highlight-section" id="actions-section"><div class="highlight-heading"><span class="highlight-symbol amber"><svg><use href="#i-arrow"></use></svg></span><div><span>NEXT STEPS</span><h3>Action items</h3></div><b id="actions-badge">0</b></div><div class="highlight-list" id="actions-list"></div></section>
+              <section class="highlight-section" id="risks-section"><div class="highlight-heading"><span class="highlight-symbol coral">!</span><div><span>WATCH LIST</span><h3>Risks</h3></div><b id="risks-badge">0</b></div><div class="highlight-list" id="risks-list"></div></section>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-transcript">
+          <div class="transcript-view">
+            <div class="transcript-toolbar">
+              <div><span>ORIGINAL SOURCE</span><h2>Full transcript</h2></div>
+              <label><svg><use href="#i-search"></use></svg><input id="transcript-search" type="search" placeholder="Search the transcript…" /></label>
+            </div>
+            <div class="transcript-list" id="transcript-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-title" hidden>
+      <div class="modal">
+        <button class="modal-close icon-button" id="close-upload" aria-label="Close upload"><svg><use href="#i-close"></use></svg></button>
+        <div class="modal-icon"><svg><use href="#i-upload"></use></svg></div>
+        <span class="modal-kicker">NEW MEETING</span>
+        <h2 id="upload-title">Bring the conversation into focus.</h2>
+        <p>Upload a timestamped transcript. Attune will index the discussion and connect every answer to its source.</p>
+        <form id="upload-form">
+          <label class="drop-zone" id="drop-zone">
+            <input id="transcript-file" name="file" type="file" accept=".txt,.md,.vtt,text/plain,text/vtt" required />
+            <span class="drop-icon"><svg><use href="#i-upload"></use></svg></span>
+            <strong id="drop-title">Drop a transcript here</strong>
+            <small id="drop-detail">or choose a .txt, .md, or .vtt file · 2 MB max</small>
+          </label>
+          <div class="form-row">
+            <label><span>Meeting title <small>optional</small></span><input name="title" type="text" maxlength="120" placeholder="e.g. Product launch review" /></label>
+            <label><span>Date</span><input name="meeting_date" type="date" /></label>
+          </div>
+          <div class="format-example"><span>EXPECTED FORMAT</span><code>[03:24] Speaker name: What they said…</code></div>
+          <button class="primary-button" id="upload-button" type="submit"><span>Index transcript</span><svg><use href="#i-arrow"></use></svg></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+  </body>
+</html>

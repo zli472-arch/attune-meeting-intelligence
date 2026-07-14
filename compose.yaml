@@ -1,0 +1,15 @@
+services:
+  attune:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ATTUNE_ENV: production
+      ATTUNE_DATABASE_PATH: /data/attune.db
+    volumes:
+      - attune-data:/data
+    restart: unless-stopped
+
+volumes:
+  attune-data:
